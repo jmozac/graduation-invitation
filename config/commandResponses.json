@@ -1,19 +1,66 @@
 {
-  "help": [
-    "Available commands: help, location",
-    "Tap one of the command buttons below to run it."
+  "pillars": [
+    {
+      "code": "01",
+      "group": "Zat Tenaga",
+      "title": "Semangat & Daya Juang",
+      "meaning": "Seperti karbohidrat yang memberi energi di setiap langkah, semangat pantang menyerah menjadi bahan bakar melewati setiap praktikum, dinas lapangan, dan penyusunan KTI."
+    },
+    {
+      "code": "02",
+      "group": "Zat Pembangun",
+      "title": "Ilmu & Integritas",
+      "meaning": "Layaknya protein yang membangun sel kehidupan, ilmu gizi klinis dan masyarakat membentuk karakter tenaga kesehatan yang amanah, empatik, dan profesional."
+    },
+    {
+      "code": "03",
+      "group": "Zat Pengatur",
+      "title": "Keseimbangan & Pengabdian",
+      "meaning": "Bagaikan vitamin dan mineral yang menjaga harmoni tubuh, doa orang tua, kerja keras, dan ketulusan mengabdi menjaga langkah tetap seimbang dan penuh berkah."
+    }
   ],
-  "location": [
-    "BTN Simpang Lima",
-    "https://maps.app.goo.gl/kUeQhKduLk8eKrzaA"
-  ],
-  "about": [
-    "A luxury graduation invitation experience",
-    "Created as a terminal style interactive invitation."
-  ],
-  "uptime": [
-    "4 years",
-    "countless assignments",
-    "zero sleep"
+  "gallery": [
+    {
+      "src": "./assets/images/5.jpeg",
+      "alt": "Najillah Eka Putri, A.Md.Gz dengan selempang Cumlaude Kemenkes Poltekkes Ternate",
+      "caption": "Resmi Menyandang Gelar A.Md.Gz",
+      "subcaption": "Cumlaude • Diploma III Gizi • Class of 2026",
+      "position": "center 32%"
+    },
+    {
+      "src": "./assets/images/1.jpeg",
+      "alt": "Najillah Eka Putri memegang buket bunga di senja hari",
+      "caption": "Senyum Penuh Rasa Syukur",
+      "subcaption": "Bunga ucapan dan doa terbaik di hari bahagia",
+      "position": "center 30%"
+    },
+    {
+      "src": "./assets/images/4.jpeg",
+      "alt": "Potret anggun Najillah Eka Putri dengan selempang kelulusan",
+      "caption": "Langkah Baru Ahli Madya Gizi",
+      "subcaption": "Siap mengabdi untuk kesehatan masyarakat",
+      "position": "center 28%"
+    },
+    {
+      "src": "./assets/images/3.jpeg",
+      "alt": "Najillah Eka Putri duduk santai bersama buket bunga kelulusan",
+      "caption": "Elegan & Percaya Diri",
+      "subcaption": "Menutup satu bab perjuangan dengan indah",
+      "position": "center 68%"
+    },
+    {
+      "src": "./assets/images/2.jpeg",
+      "alt": "Najillah Eka Putri bersama banner The Trio Vibe Officially A.Md.Gz",
+      "caption": "The Trio Vibe — Officially A.Md.Gz",
+      "subcaption": "Kenangan hangat bersama sahabat seperjuangan D-III Gizi",
+      "position": "center 36%"
+    },
+    {
+      "src": "./assets/images/main.jpeg",
+      "alt": "Poster Happy Graduation Najillah Eka Putri, A.Md.Gz",
+      "caption": "Happy Graduation",
+      "subcaption": "Najillah Eka Putri, A.Md.Gz — Kemenkes Poltekkes Ternate",
+      "position": "center top"
+    }
   ]
 }

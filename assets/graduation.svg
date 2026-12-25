@@ -1,22 +1,16 @@
-<svg width="220" height="120" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <g stroke="#D4B36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-
-        <!-- Graduation Cap -->
-        <path d="M40 40L110 15L180 40L110 65L40 40Z"></path>
-
-        <path d="M60 50V72C60 82 83 90 110 90C137 90 160 82 160 72V50"></path>
-
-        <!-- Tassel -->
-        <path d="M180 40V75"></path>
-        <circle cx="180" cy="80" r="3"></circle>
-        <path d="M180 83L186 95"></path>
-        <path d="M180 83L174 95"></path>
-
-        <!-- Terminal Prompt -->
-        <path d="M15 100L28 112L15 124"></path>
-        <line x1="35" y1="112" x2="70" y2="112"></line>
-
-        <!-- Decorative Line -->
-        <line x1="90" y1="112" x2="205" y2="112"></line>
-    </g>
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Subtle Kemenkes Poltekkes & Botanical Nutrition Emblem -->
+  <circle cx="120" cy="120" r="108" stroke="#0F6B5C" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <circle cx="120" cy="120" r="92" stroke="#C8A45D" stroke-opacity="0.28" stroke-width="1.2"/>
+  <!-- Stylized Kemenkes-inspired cross of 3 nurturing leaves/petals -->
+  <path d="M120 42C136 58 140 80 120 104C100 80 104 58 120 42Z" fill="#0F6B5C" fill-opacity="0.16" stroke="#0F6B5C" stroke-width="2"/>
+  <path d="M62 108C80 94 102 98 118 120C96 132 74 128 62 108Z" fill="#189AB4" fill-opacity="0.16" stroke="#0F6B5C" stroke-width="2"/>
+  <path d="M178 108C160 94 138 98 122 120C144 132 166 128 178 108Z" fill="#7AB800" fill-opacity="0.16" stroke="#0F6B5C" stroke-width="2"/>
+  <!-- Balanced stem / laurel -->
+  <path d="M120 106V192" stroke="#0F6B5C" stroke-width="2" stroke-linecap="round"/>
+  <path d="M120 154C102 146 92 154 88 168C104 170 114 164 120 154Z" stroke="#C8A45D" stroke-width="1.8" fill="#C8A45D" fill-opacity="0.12"/>
+  <path d="M120 154C138 146 148 154 152 168C136 170 126 164 120 154Z" stroke="#C8A45D" stroke-width="1.8" fill="#C8A45D" fill-opacity="0.12"/>
+  <!-- Graduation cap crest -->
+  <path d="M120 124L142 132L120 140L98 132L120 124Z" fill="#12263A" fill-opacity="0.85"/>
+  <path d="M107 136V144C107 148 113 151 120 151C127 151 133 148 133 144V136" stroke="#12263A" stroke-width="1.8" stroke-linecap="round"/>
 </svg>

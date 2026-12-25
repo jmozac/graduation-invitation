@@ -1,68 +1,72 @@
-import { loadAppConfig, loadGuestList, loadCommandResponses, loadBootLinesConfig } from './loaders.js';
-import { setupGuest, updateInvitationDetails, runBootSequence } from './ui.js';
-import { renderCommandPanel, executeCommand } from './commands.js';
-import { terminalInput } from './dom.js';
+import {
+  loadAppConfig,
+  loadGuestList,
+  loadCommandResponses,
+  loadBootLinesConfig
+} from './loaders.js';
+import {
+  setupGuest,
+  updateInvitationDetails,
+  renderPillars,
+  renderJourney,
+  renderGallery,
+  initLightbox,
+  initCountdown,
+  initMusicController,
+  startBackgroundMusic,
+  initScrollReveal
+} from './ui.js';
+import {
+  openMapsLink,
+  openRsvpLink,
+  openHelpLink,
+  triggerConfetti
+} from './commands.js';
+import {
+  coverGate,
+  openInvitationBtn,
+  heroRsvpBtn,
+  mapsBtn,
+  rsvpBtn,
+  helpBtn,
+  celebrateBtn
+} from './dom.js';
+import { state } from './state.js';
 
-function bindTerminalInput() {
-  if (!terminalInput) return;
-
-  terminalInput.addEventListener('keydown', event => {
-    if (event.key !== 'Enter') return;
-    const value = event.target.value.trim();
-    if (!value) return;
-    executeCommand(value);
-    event.target.value = '';
+function bindEvents() {
+  openInvitationBtn?.addEventListener('click', async () => {
+    if (state.isOpened) return;
+    state.isOpened = true;
+    coverGate?.classList.add('is-opened');
+    document.body.classList.remove('is-locked');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    await startBackgroundMusic();
+    triggerConfetti(36);
   });
+
+  heroRsvpBtn?.addEventListener('click', openRsvpLink);
+  mapsBtn?.addEventListener('click', openMapsLink);
+  rsvpBtn?.addEventListener('click', openRsvpLink);
+  helpBtn?.addEventListener('click', openHelpLink);
+  celebrateBtn?.addEventListener('click', () => triggerConfetti(64));
 }
 
 export async function init() {
-  await loadAppConfig();
-  await loadGuestList();
-  await loadCommandResponses();
-  await loadBootLinesConfig();
+  await Promise.all([
+    loadAppConfig(),
+    loadGuestList(),
+    loadCommandResponses(),
+    loadBootLinesConfig()
+  ]);
+
   setupGuest();
   updateInvitationDetails();
-  renderCommandPanel();
-  bindTerminalInput();
-  
-  // Show a full-screen prompt so user explicitly taps/clicks to start (helps autoplay)
-  await new Promise(resolve => {
-    const overlay = document.createElement('div');
-    overlay.id = 'startOverlay';
-    overlay.style.position = 'fixed';
-    overlay.style.left = '0';
-    overlay.style.top = '0';
-    overlay.style.width = '100%';
-    overlay.style.height = '100%';
-    overlay.style.background = 'rgba(0,0,0,0.6)';
-    overlay.style.display = 'flex';
-    overlay.style.alignItems = 'center';
-    overlay.style.justifyContent = 'center';
-    overlay.style.zIndex = '9999';
-    overlay.style.cursor = 'pointer';
-
-    const box = document.createElement('div');
-    box.style.color = '#fff';
-    box.style.fontSize = '20px';
-    box.style.padding = '24px 32px';
-    box.style.borderRadius = '8px';
-    box.style.background = 'rgba(0,0,0,0.5)';
-    box.style.textAlign = 'center';
-    box.textContent = 'Tap anywhere to start';
-
-    overlay.appendChild(box);
-    document.body.appendChild(overlay);
-
-    const start = () => {
-      document.removeEventListener('click', start);
-      document.removeEventListener('keydown', start);
-      overlay.remove();
-      resolve();
-    };
-
-    document.addEventListener('click', start, { once: true });
-    document.addEventListener('keydown', start, { once: true });
-  });
-
-  runBootSequence();
+  renderPillars();
+  renderJourney();
+  renderGallery();
+  initLightbox();
+  initCountdown();
+  initMusicController();
+  initScrollReveal();
+  bindEvents();
 }

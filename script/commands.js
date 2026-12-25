@@ -1,124 +1,73 @@
 import { state } from './state.js';
-import { commandPanel, commandOutput } from './dom.js';
+import { actionFeedback } from './dom.js';
 
-export const commandButtons = ['help', 'location'];
-
-export function renderCommandPanel() {
-  commandPanel.innerHTML = '';
-  commandButtons.forEach(command => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'command-button';
-    button.textContent = command;
-    button.addEventListener('click', () => executeCommand(command));
-    commandPanel.appendChild(button);
-  });
+function formatWhatsAppPhone(rawPhone) {
+  const digits = String(rawPhone || '').replace(/\D/g, '');
+  if (digits.startsWith('0')) {
+    return `62${digits.slice(1)}`;
+  }
+  return digits;
 }
 
-export function showCommandResult(lines) {
-  commandOutput.innerHTML = '';
-  lines.forEach(line => {
-    const row = document.createElement('div');
-    row.textContent = line;
-    commandOutput.appendChild(row);
-  });
+function showFeedback(message) {
+  if (!actionFeedback) return;
+  actionFeedback.textContent = message;
+  clearTimeout(showFeedback._timer);
+  showFeedback._timer = setTimeout(() => {
+    actionFeedback.textContent = '';
+  }, 4500);
 }
 
-export function executeCommand(rawCommand) {
-  const command = rawCommand.trim().toLowerCase();
-  if (!command) return;
-
-  if (command === 'clear') {
-    commandOutput.innerHTML = '';
-    return;
-  }
-
-  if (command === 'sudo celebrate') {
-    showCommandResult(['Root access granted.', 'Launching celebration protocol...']);
-    triggerConfetti();
-    return;
-  }
-
-  if (command === 'location') {
-    showCommandResult(['Opening Google Maps...']);
-    openMapsLink();
-    return;
-  }
-
-  if (command === 'help') {
-    showCommandResult(['Opening WhatsApp help...']);
-    openHelpLink();
-    return;
-  }
-
-  if (command === 'rsvp') {
-    showCommandResult(['Opening WhatsApp invitation link...']);
-    openRsvpLink();
-    return;
-  }
-
-  const response = getCommandResponse(command);
-  if (response) {
-    showCommandResult(response);
-    return;
-  }
-
-  showCommandResult([`Command not found: ${command}`, 'Type help to see available commands.']);
+export function openMapsLink() {
+  const url = state.config.ADDRESS_MAPS;
+  if (!url) return;
+  showFeedback('Membuka petunjuk arah di Google Maps...');
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
-function openMapsLink() {
-  window.open(state.config.ADDRESS_MAPS, '_blank');
+export function openRsvpLink() {
+  const guestLabel = state.guestInfo?.position || state.guestName || 'Tamu Undangan';
+  const phone = formatWhatsAppPhone(state.config.PHONE);
+  const message = encodeURIComponent(
+    `Assalamu'alaikum / Halo ${state.config.SHORT_NAME || state.config.NAME},\n\n` +
+      `Selamat atas kelulusannya sebagai ${state.config.DEGREE} (${state.config.TITLE_SUFFIX || 'A.Md.Gz'}) dengan predikat ${state.config.PREDICATE || 'Cumlaude'} di ${state.config.UNIVERSITY}!\n\n` +
+      `Saya ${guestLabel} insyaAllah berkenan hadir pada acara syukuran wisuda.`
+  );
+  showFeedback('Membuka WhatsApp untuk konfirmasi kehadiran...');
+  window.open(`https://wa.me/${phone}?text=${message}`, '_blank', 'noopener,noreferrer');
 }
 
-function openHelpLink() {
-  const isSpecialGuest = !state.guestInfo || state.guestName.toLowerCase() === 'special guest';
-  if (isSpecialGuest) {
-    openSpecialGuestLink();
-    return;
-  }
-
-  const message = encodeURIComponent('[help] Saya membutuhkan bantuan untuk undangan wisuda.');
-  window.open(`https://wa.me/${state.config.PHONE}?text=${message}`, '_blank');
+export function openHelpLink() {
+  const guestLabel = state.guestInfo?.position || state.guestName || 'Tamu Undangan';
+  const phone = formatWhatsAppPhone(state.config.PHONE);
+  const message = encodeURIComponent(
+    `Halo ${state.config.SHORT_NAME || state.config.NAME},\n\n` +
+      `Saya ${guestLabel}. Selamat wisuda dan sukses selalu untuk gelar ${state.config.TITLE_SUFFIX || 'A.Md.Gz'}!`
+  );
+  showFeedback('Membuka WhatsApp untuk mengirim ucapan...');
+  window.open(`https://wa.me/${phone}?text=${message}`, '_blank', 'noopener,noreferrer');
 }
 
-function openSpecialGuestLink() {
-  const message = encodeURIComponent('[Special Guest]');
-  window.open(`https://wa.me/${state.config.PHONE}?text=${message}`, '_blank');
-}
-
-function openRsvpLink() {
-  const guestLabel = state.guestInfo?.position || state.guestName;
-  const message = encodeURIComponent(`Halo ${state.config.NAME},\n\nSaya ${guestLabel}\nakan hadir pada acara wisuda.`);
-  window.open(`https://wa.me/${state.config.PHONE}?text=${message}`, '_blank');
-}
-
-function getCommandResponse(command) {
-  if (command === 'location') {
-    return [state.config.ADDRESS, state.config.ADDRESS_MAPS];
+export function triggerConfetti(count = 55) {
+  const palette = ['#0E6B5E', '#189AB4', '#7AB800', '#C59E52', '#EAD7AA', '#10243C'];
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti-piece';
+    const size = 7 + Math.random() * 7;
+    const isPetal = Math.random() > 0.55;
+    piece.style.width = `${size}px`;
+    piece.style.height = `${isPetal ? size * 1.45 : size * 0.75}px`;
+    if (isPetal) {
+      piece.style.borderRadius = '60% 0 60% 0';
+    }
+    piece.style.left = `${Math.random() * 100}vw`;
+    piece.style.backgroundColor = palette[i % palette.length];
+    piece.style.setProperty('--fall-duration', `${2.2 + Math.random() * 1.8}s`);
+    piece.style.setProperty('--drift-x', `${(Math.random() - 0.5) * 160}px`);
+    piece.style.setProperty('--spin', `${360 + Math.random() * 540}deg`);
+    piece.style.animationDelay = `${Math.random() * 0.45}s`;
+    document.body.appendChild(piece);
+    piece.addEventListener('animationend', () => piece.remove(), { once: true });
   }
-
-  if (command === 'graduate') {
-    const guestLabel = state.guestInfo?.position || state.guestName;
-    return [`Guest: ${guestLabel}`, state.config.DEGREE, 'Class of 2026'];
-  }
-
-  if (command === 'help') {
-    return ['Available commands:', 'help', 'graduate', 'location', 'rsvp', 'achievement', 'quest', 'history'];
-  }
-
-  return state.commandResponses[command];
-}
-
-export function triggerConfetti() {
-  const confettiCount = 60;
-  for (let i = 0; i < confettiCount; i++) {
-    const confetti = document.createElement('div');
-    confetti.className = 'confetti';
-    document.body.appendChild(confetti);
-    const x = Math.random() * window.innerWidth;
-    const delay = Math.random() * 0.5;
-    confetti.style.left = `${x}px`;
-    confetti.style.animationDelay = `${delay}s`;
-    confetti.addEventListener('animationend', () => confetti.remove());
-  }
+  showFeedback('Selamat & Sukses, Najillah Eka Putri, A.Md.Gz — Cumlaude 2026!');
 }

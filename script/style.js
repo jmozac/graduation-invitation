@@ -1,19 +1,26 @@
 const style = document.createElement('style');
 style.textContent = `
-.confetti {
+.confetti-piece {
   position: fixed;
-  top: -20px;
-  width: 10px;
-  height: 18px;
-  background: linear-gradient(45deg, #d4b36a, #f4e6b0);
-  opacity: 0.9;
-  transform: rotate(${Math.random() * 360}deg);
-  animation: confetti-fall 2.2s ease-in forwards;
-  z-index: 50;
+  top: -18px;
+  pointer-events: none;
+  z-index: 1500;
+  border-radius: 3px;
+  animation: confettiFall var(--fall-duration, 2.8s) cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
 }
-@keyframes confetti-fall {
-  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 40px), 108vh, 0) rotate(var(--spin, 540deg));
+    opacity: 0;
+  }
 }
 `;
 document.head.appendChild(style);

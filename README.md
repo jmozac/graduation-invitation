@@ -1,53 +1,24 @@
-# Graduation Invitation Terminal
+# Undangan Wisuda — Jurusan Gizi Kemenkes Poltekkes Ternate
 
-A polished graduation invitation experience built as an interactive terminal-style landing page.
+Undangan wisuda digital bergaya modern editorial untuk lulusan **Diploma III Gizi (A.Md.Gz) — Predikat Cumlaude**, **Kemenkes Poltekkes Ternate**.
 
-## What it does
+## Fitur Utama
 
-- Uses a whitelist stored in `config/guests.json`.
-- Maps the URL parameter `?to=<slug>` to a guest record.
-- Displays a personalized invitation card with:
-  - guest position/title
-  - guest category
-  - event details
-- Runs an animated terminal boot sequence before showing the invitation.
+- **Sampul Undangan Interaktif** dengan potret kelulusan dan sapaan tamu personal melalui parameter URL `?to=<slug>` (terhubung dengan `config/guests.json`).
+- **Identitas & Filosofi Ilmu Gizi** bertema *Botanical Clinical Luxury* yang terinspirasi dari warna Kemenkes Poltekkes Ternate serta filosofi *Tri Guna Gizi Seimbang* (Zat Tenaga, Zat Pembangun, Zat Pengatur).
+- **Jejak Perjalanan Akademik** mahasiswa Diploma III Gizi dari dasar keilmuan, laboratorium dietetik, PKL (Gizi Klinik, MSPM, Gizi Masyarakat), hingga Yudisium & Wisuda.
+- **Detail Acara, Hitung Mundur & Aksi Cepat** (Google Maps, konfirmasi kehadiran WhatsApp, ucapan, dan efek selebrasi).
+- **Galeri Momen & Lightbox** menampilkan seluruh dokumentasi foto di `assets/images/` dengan tampilan layar penuh.
+- **Musik Latar (`assets/musik.mp3`)** dengan tombol putar/jeda mengambang serta dukungan font lokal offline (`assets/fonts/`).
 
-## Why it stands out
-
-- Interactive terminal UI with typing effects and command panel
-- Offline-ready font support via local `assets/fonts/`
-- Secure guest access using slug-based whitelist validation
-- WhatsApp integration for help and RSVP commands
-
-## Try it
-
-1. Open `index.html` in a browser.
-2. Add a guest slug in the URL, for example:
-
-```text
-index.html?to=zit
-```
-
-3. The invitation card appears after the boot sequence if the slug is valid.
-
-## Project structure
-
-- `index.html` — page layout
-- `style.css` — visual design and local font setup
-- `script/` — app logic and terminal interactions
-- `config/` — guest data, commands, and boot config
-- `assets/fonts/` — offline font files for the UI
-
-## Run locally
-
-Just open `index.html` in a browser, or use a simple local server:
+## Cara Menjalankan
 
 ```bash
 npx http-server -p 8080
 ```
 
-Then visit:
+Lalu buka di browser:
 
 ```text
-http://localhost:8080/index.html?to=zit
+http://localhost:8080/index.html?to=ama
 ```
