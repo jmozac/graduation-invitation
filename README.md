@@ -20,5 +20,5 @@ npx http-server -p 8080
 Lalu buka di browser:
 
 ```text
-http://localhost:8080/index.html?to=ama
+http://localhost:8080/index.html?to=zit
 ```
